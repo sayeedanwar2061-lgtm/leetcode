@@ -4,17 +4,20 @@ public:
         int i = 0;
         int j = i+1;
 
-        int len = nums.size();
-       
-        while(i < len && j < len){
-            if(nums[i] == 0 && nums[j] != 0){
+        int n = nums.size();
+
+        while(i < n && j < n){
+            if(nums[i] != 0 && nums[j] != 0){
+                i++;
+                j++;
+            }else if(nums[i] == 0 && nums[j] != 0){
                 swap(nums[i],nums[j]);
                 i++;
                 j++;
-            }else if(nums[i] == 0 && nums[j] == 0){
-                j++;
-            }else if(nums[i] != 0){
+            } else if(nums[i] != 0 && nums[j] == 0){
                 i++;
+                j++;
+            } else{
                 j++;
             }
         }
